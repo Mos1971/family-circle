@@ -39,7 +39,7 @@
             authority: 'https://login.microsoftonline.com/common',
             redirectUri: window.location.origin,
           },
-          cache: { cacheLocation: 'localStorage' },
+          cache: { cacheLocation: 'sessionStorage' },
         });
         if (msalApp.initialize) await msalApp.initialize();
       }

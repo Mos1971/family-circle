@@ -721,7 +721,9 @@ class FirebaseMessageRepository implements MessageRepository {
         title: groupName == null
             ? '✉️ ${sender?.firstName ?? 'Someone'} sent you a message'
             : '💬 ${sender?.firstName ?? 'Someone'} in $groupName',
-        body: text,
+        // Never put the private message text in a push notification (it
+        // would show on the lock screen); it stays inside the app.
+        body: 'Open Family Circle to read it.',
       );
     }
     return message;
